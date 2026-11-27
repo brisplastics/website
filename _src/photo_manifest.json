@@ -2344,7 +2344,7 @@
    "h": 480,
    "tw": 600,
    "th": 450,
-   "alt": "Large noren tag, 130 × 140 mm",
+   "alt": "Large noren tag, 130 \u00d7 140 mm",
    "source": "Noren tags/norenlarge.JPG"
   },
   {
@@ -2353,7 +2353,7 @@
    "h": 640,
    "tw": 450,
    "th": 600,
-   "alt": "Small noren tag, 70 × 70 mm",
+   "alt": "Small noren tag, 70 \u00d7 70 mm",
    "source": "Noren tags/norensmall.JPG"
   },
   {
@@ -2362,7 +2362,7 @@
    "h": 640,
    "tw": 450,
    "th": 600,
-   "alt": "Standard noren tag, 75 × 100 mm",
+   "alt": "Standard noren tag, 75 \u00d7 100 mm",
    "source": "Noren tags/norenstandard.JPG"
   }
  ],
@@ -3468,6 +3468,35 @@
    "th": 600,
    "alt": "Full-colour digitally printed tally book cover",
    "source": "Tally Book Cover/Full colour digital print.jpg"
+  }
+ ],
+ "site-safety": [
+  {
+   "file": "site-safety-02",
+   "w": 640,
+   "h": 480,
+   "tw": 600,
+   "th": 450,
+   "alt": "Danger tag",
+   "source": "Danger Tags front.jpg"
+  },
+  {
+   "file": "site-safety-01",
+   "w": 640,
+   "h": 480,
+   "tw": 600,
+   "th": 450,
+   "alt": "Danger tag",
+   "source": "Danger Tags Back.jpg"
+  },
+  {
+   "file": "site-safety-04",
+   "w": 480,
+   "h": 640,
+   "tw": 450,
+   "th": 600,
+   "alt": "Danger tag",
+   "source": "ID Tags/danger tag.JPG"
   }
  ]
 }
