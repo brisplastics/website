@@ -60,6 +60,7 @@ PAGES_INDEX = [
     ("/uv-printing/pvc-signs", "PVC and foamed PVC signs", "Foamed PVC, rigid PVC, polycarbonate, styrene and corflute.", "var(--pvc-blue)"),
     ("/uv-printing/acm-aluminium-signs", "ACM and aluminium signs", "Aluminium composite panel and aluminium sheet for durable signs.", "var(--steel)"),
     ("/uv-printing/safety-industrial-signs", "Safety and industrial signs", "Site signs, machine labels, nameplates and control panel overlays.", "var(--pvc-yellow)"),
+    ("/uv-printing/pool-safety-signs", "Pool CPR and safety signs", "CPR, gate and pool rules signs for homes, body corporates and pool builders.", "var(--pvc-blue)"),
     ("/uv-printing/pos-displays", "Retail and POS displays", "Counter displays, menu boards, shelf signs and packaging prototypes.", "var(--pvc-red)"),
     ("/uv-printing/printed-plastic-products", "Printed and fabricated products", "Printed, then cut, welded, creased or foiled in the same factory.", "var(--pvc-green)"),
     ("/uv-printing/office-signs", "Office and business signs", "Reception, door, room and wayfinding signs for offices, clinics and shops.", "var(--blue)"),
@@ -98,6 +99,10 @@ PRINT_PRODUCTS = [
          desc="Your site's own wording, symbols and logo on 3 mm ACM. Matched sets for a whole site, printed in Tingalpa.",
          prices=[("A3, 297 × 420 mm, 10 or more", "$25 each"), ("A4, singles and mixed sets", "Quote")],
          material="ACM / aluminium composite", size="297 × 420", thick="3", sides="Full colour, one side"),
+    dict(key="pool", name="Pool CPR and safety signs", tab="var(--pvc-blue)",
+         desc="Queensland pool CPR sign on weatherproof 3 mm ACM, drilled for cable ties or screws on the pool fence. Gate and pool rules signs to order.",
+         prices=[("CPR sign, 450 × 300 mm", "$39"), ("CPR sign, 5 or more", "$29 each"), ("Gate, spa and pool rules signs", "Quote")],
+         material="ACM / aluminium composite", size="450 × 300", thick="3", sides="Full colour, one side"),
     dict(key="pvc", name="Foam PVC signs", tab="var(--pvc-blue)",
          desc="Light, rigid 3 mm foamed PVC for indoor signs, menu boards, point of sale and A-frame inserts.",
          prices=[("A3, 297 × 420 mm", "$25"), ("A1, 594 × 841 mm", "$45"), ("A1, 10 or more", "$25 each")],
@@ -109,7 +114,7 @@ PRINT_PRODUCTS = [
 ]
 PRODUCT_NAMES = [x["name"] for x in PRINT_PRODUCTS]
 SUB_CARDS = {"/uv-printing/acrylic": ["reception", "door"], "/uv-printing/pvc-signs": ["pvc", "corflute"],
-             "/uv-printing/acm-aluminium-signs": ["acm", "safety"], "/uv-printing/safety-industrial-signs": ["safety", "acm"],
+             "/uv-printing/acm-aluminium-signs": ["acm", "safety"], "/uv-printing/safety-industrial-signs": ["safety", "pool", "acm"], "/uv-printing/pool-safety-signs": ["pool", "safety"],
              "/uv-printing/pos-displays": ["pvc", "reception"], "/uv-printing/office-signs": ["reception", "door"],
              "/uv-printing/school-signs": ["acm", "door"], "/uv-printing/hospital-signs": ["door", "safety"]}
 
@@ -390,6 +395,8 @@ def build():
 <li>Pipe, valve and process identification</li>
 <li>Emergency and evacuation plans</li>
 <li>Danger and out-of-service tags, printed and punched</li>
+<li><a href="/uv-printing/pool-safety-signs">Pool CPR and safety signs</a></li>
+<li><a href="/products/site-safety">Tarp tag pockets and site safety products</a></li>
 </ul>''',
         '''<h2>Built for industrial sites</h2>
 <ul class="facts">
@@ -408,6 +415,36 @@ def build():
     pages[p] = sub(p, "Safety and industrial signs", "Safety Signs, Machine Labels & Panel Overlays Brisbane", desc,
                    "Safety signs, machine labels and control panel overlays",
                    "Industrial signs and labels printed direct onto polycarbonate, PVC, ACM and aluminium in Brisbane, with numbered batches, fixing holes and die-cut shapes done in house.",
+                   body, faqs)
+
+    # ---------- POOL SAFETY SIGNS (added 27/11/2026; QBCC CPR sign rules read 27/11/2026) ----------
+    p = "/uv-printing/pool-safety-signs"
+    body = block(
+        '''<h2>What we print</h2>
+<ul class="ticks">
+<li>Pool CPR signs for home pools, units and resorts</li>
+<li>"Keep this gate closed" pool gate signs</li>
+<li>Pool and spa rules for body corporates, caravan parks and schools</li>
+<li>Supervise children and no lifeguard on duty signs</li>
+<li>Any of the above with your complex name or logo</li>
+</ul>''',
+        '''<h2>Built for outdoors</h2>
+<ul class="facts">
+<li><strong>Weatherproof.</strong> 3 mm aluminium composite (ACM), printed direct with UV-cured ink, so there is no laminate to peel.</li>
+<li><strong>Ready to fit.</strong> Drilled for cable ties or screws, to fix to the pool fence or a wall near the pool.</li>
+<li><strong>Queensland CPR sign rules.</strong> The QBCC says a pool CPR sign must be at least 300 × 300 mm, weatherproof, show how to do CPR (30 chest compressions then 2 breaths) and say how to act in an emergency. See the <a href="https://www.qbcc.qld.gov.au/your-property/swimming-pools/pool-safety-standard/cpr-signs" rel="noopener">QBCC CPR sign page</a>.</li>
+<li><strong>Bulk for pool builders and certifiers.</strong> Lower price from 5 signs.</li>
+</ul>''')
+    faqs = [
+        ("Do I need a CPR sign for my pool in Queensland?", "Yes. The QBCC requires a compliant CPR sign at regulated pools, fixed to the pool fence or displayed where it can easily be seen near the pool."),
+        ("What size is your CPR sign?", "450 × 300 mm on 3 mm ACM. Queensland requires at least 300 × 300 mm."),
+        ("Can you add our complex name or logo?", "Yes. Body corporates, resorts and schools often add their name, emergency contact or site address. Ask on the quote form."),
+        ("How is it fixed?", "It comes drilled for cable ties or screws. Tell us if your fence needs a different hole position."),
+    ]
+    desc = "Pool CPR signs and pool safety signs printed in Brisbane on weatherproof 3 mm ACM. Queensland CPR sign from $29 each. Gate, spa and pool rules signs for body corporates and pool builders."
+    pages[p] = sub(p, "Pool CPR and safety signs", "Pool CPR Signs & Pool Safety Signs Brisbane | Plastics Unique", desc,
+                   "Pool CPR and safety signs",
+                   "Weatherproof pool CPR signs, gate signs and pool rules signs, printed on 3 mm aluminium composite in our Tingalpa factory. For home owners, body corporates, pool builders and certifiers.",
                    body, faqs)
 
     # ---------- POS ----------
