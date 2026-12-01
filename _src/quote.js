@@ -128,7 +128,7 @@ var BPCF=(function(){
       if(std){p.textContent='Comes with: '+std.desc; p.hidden=false;} else {p.textContent=''; p.hidden=true;}
       var dl=div.querySelector('datalist'), sizes=(std&&std.sizes)||[]; dl.innerHTML='';
       sizes.forEach(function(x){var op=document.createElement('option');op.value=x;dl.appendChild(op);});
-      div.querySelector('.size-hint').textContent=sizes.length?'pick from the list or type':'W × H mm';
+      div.querySelector('.size-hint').textContent=sizes.length?'pick a standard size, or type the closed size (or the notebook it fits)':'closed size as used, W × H mm';
       var rw=div.querySelector('.item-ring-wrap'), rs=div.querySelector('#item_'+div.getAttribute('data-n')+'_ring'), rings=(std&&std.rings)||[], rk=rs.value;
       rs.innerHTML='<option value="">Choose one</option>'; rings.forEach(function(x){var op=document.createElement('option');op.text=x;rs.add(op);}); rs.value=rk; rw.hidden=!rings.length;
       var keep=checked(div,'.item-extras').split(', ');

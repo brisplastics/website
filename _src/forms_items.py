@@ -15,17 +15,17 @@ STANDARD = {
         ["3 D-ring", "4 D-ring", "Half clear pocket inside front", "Half clear pockets inside front and back", "Welded business card pocket",
          "Welded CD pocket", "Clear overlay on front, back and spine", "Internal clear pages", "Pen loop"], RINGS),
     "glovebox-wallets": S("Standard PVC. Clear pocket inside front and back, and 4 business card pockets inside.",
-        ["250 × 350 mm open (standard)", "270 × 370 mm open", "270 × 405 mm open", "Custom size"]),
-    "travel-wallets": S("Standard PVC. Clear pocket inside front and back.", ["250 × 250 mm open", "240 × 240 mm open", "Custom size"]),
-    "tab-wallets": S("Standard PVC. Clear pocket inside front and back.", ["160 × 190 mm open", "Custom size"]),
+        ["250 × 350 mm open flat (standard)", "270 × 370 mm open (flat)", "270 × 405 mm open (flat)", "Custom size"]),
+    "travel-wallets": S("Standard PVC. Clear pocket inside front and back.", ["250 × 250 mm open (flat)", "240 × 240 mm open (flat)", "Custom size"]),
+    "tab-wallets": S("Standard PVC. Clear pocket inside front and back.", ["160 × 190 mm open (flat)", "Custom size"]),
     "id-tags": S("Conference ID tags in 0.2 mm clear PVC with a clear pocket on one side and 3 lanyard holes. Card wallets have a clear pocket inside front and back.",
-        ["Small ID tag 115 × 106 mm", "Large ID tag 115 × 170 mm", "Card wallet 100 × 130 mm open", "Custom size"]),
+        ["Small ID tag 115 × 106 mm", "Large ID tag 115 × 170 mm", "Card wallet 100 × 130 mm open (flat)", "Custom size"]),
     "music-folders": S("Clear diagonal pocket inside front and back, and a business card pocket on the outside front, top right.",
-        ["555 × 355 mm open (standard)", "A4", "Custom size"]),
-    "notebook-covers": S("Standard PVC.", ["Top opening 257 × 85 mm open", "Side opening 125 × 200 mm open", "Side opening 140 × 190 mm open", "A7 notebook cover (74 × 105 mm notebook)", "Custom size"],
+        ["555 × 355 mm open flat (standard)", "A4", "Custom size"]),
+    "notebook-covers": S("Standard PVC.", ["Top opening 257 × 85 mm open (flat)", "Side opening 125 × 200 mm open (flat)", "Side opening 140 × 190 mm open (flat)", "A7 notebook cover (74 × 105 mm notebook)", "Custom size"],
         ["Hard cover (with board)", "Clear overlay front and back", "Clear pages", "Spine weld", "Double thickness PVC", "Pen loop", "Notebooks supplied", "Notebooks supplied and inserted"]),
     "tally-books": S("Hard cover with 1200 micron board and a clear pocket inside front and back. Notebook not included.",
-        ["Large 198 × 208 mm open", "Small 150 × 200 mm open"],
+        ["Large 198 × 208 mm open (flat)", "Small 150 × 200 mm open (flat)"],
         ["Foam padding", "Swing pockets", "Exercise book cut down and inserted", "Wiro ruled notebook supplied and inserted"]),
     "clipboard-folders": S("Clipboard clip riveted on the front at the top. Standard PVC with 2400 micron board, or 1.4 mm polypropylene with rounded corners.",
         ["A4 320 × 224 mm", "A5 170 × 230 mm", "Custom size"], ["Folder that closes over the clipboard"]),
@@ -87,7 +87,7 @@ def item_block(n, generic_hint):
 <div class="item-head"><h3>Item {n}</h3>{remove}</div>
 <div class="grid2">
 <div class="field full">{F(f"item_{n}_product", "Product", "", product_select(n))}<p class="item-std" hidden></p></div>
-<div class="field">{F(f"item_{n}_size", "Size", "<span class=size-hint>W × H mm</span>", f'<input id="item_{n}_size" list="item_{n}_sizes" placeholder="e.g. A4 or 310 × 240"><datalist id="item_{n}_sizes"></datalist>')}</div>
+<div class="field">{F(f"item_{n}_size", "Size", "<span class=size-hint>W × H mm</span>", f'<input id="item_{n}_size" list="item_{n}_sizes" placeholder="Closed size, e.g. 74 × 105 notebook"><datalist id="item_{n}_sizes"></datalist>')}</div>
 <div class="field item-ring-wrap" hidden>{F(f"item_{n}_ring", "Rings", "", f'<select id="item_{n}_ring"></select>')}</div>
 <div class="field">{F(f"item_{n}_qty", "Quantity", "several for price breaks", f'<input id="item_{n}_qty" placeholder="e.g. 50, or 50 / 100 / 250">')}</div>
 <div class="field">{F(f"item_{n}_material", "Material", "", f'<select id="item_{n}_material">{MAT_OPTS}</select>')}</div>
