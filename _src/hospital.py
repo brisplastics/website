@@ -23,13 +23,12 @@ def _pf(prefix, kind, sizes):
                 f"SOV-{prefix}-{mm}-STD {kind} {mm} mm spine, standard print WARD and BED (was {std})",
                 f"SOV-{prefix}-{mm}-CUSTOM {kind} {mm} mm spine, custom print front and spine"]
     return out
-DIV_CUSTOM_CODE = {1: "SOV-MED-DIV-1 TAB-CUSTOM"}  # Xero code has a space for 1 tab (10/12/2026); match Xero
 ORDER_CODES = [
     ("Patient chart folders", _pf("PF", "Patient folder", [("30", "SS-PCU-13", "SS-PCU-03"), ("40", "SS-PCU-14", "SS-PCU-04"), ("55", "SS-PCU-15", "SS-PCU-05"), ("68", "SS-PCU-16", "SS-PCU-06")])),
     ("Patient hanging folders", _pf("PHF", "Hanging folder", [("30", "SS-PCU-13 H", "SS-PCU-03 H"), ("40", "SS-PCU-14 H", "SS-PCU-04 H")])),
     ("Dividers", ["SOV-MED-DIV-A4-5TAB-PLAIN Medical divider A4 5-tab, unprinted",
                   "SOV-MED-DIV-A4-5TAB-PRINT Medical divider A4 5-tab, printed generic (Observations, Medications, Fluids, Care Plans, Other)"]
-                 + [f"{DIV_CUSTOM_CODE.get(n, f'SOV-MED-DIV-{n}TAB-CUSTOM')} Custom tab divider, {n} tab{'s' if n > 1 else ''}, your labels and colours" for n in range(1, 7)]),
+                 + [f"SOV-MED-DIV-{n}TAB-CUSTOM Custom tab divider, {n} tab{'s' if n > 1 else ''}, your labels and colours" for n in range(1, 7)]),
     ("Chart holders and clipboards", ["SOV-CH-BED Chart holder, bed rollover / hanging, A3 horizontal (was SS-PCU-033)",
                                       "SOV-CH-BED Chart holder, bed rollover / hanging, A4 vertical (was SS-PCU-034)",
                                       "SOV-CH-WALL Chart holder, wall mounted, A4 horizontal (was SS-PCU-038)",
@@ -38,7 +37,7 @@ ORDER_CODES = [
                                       "SOV-CLIP-A4 Clipboard A4, horizontal (was SS-CCB-011)",
                                       "SOV-CLIP-A4 Clipboard A4, horizontal with D-rings (was SS-CCB-012)",
                                       "SOV-CLIP-A3-HORZ Clipboard A3 horizontal (was SS-CCB-015)"]),
-    ("Other", ["SOV-ACRYLIC-CHEST-160 Acrylic chest support"]),
+    ("Other", ["SOV-ACRYLIC-CHEST-160 Acrylic chest support, 160 mm"]),
 ]
 
 import json as _json, os as _os
@@ -86,7 +85,7 @@ ORDER_OPT = {
     'dividers-blank': 'SOV-MED-DIV-A4-5TAB-PLAIN Medical divider A4 5-tab, unprinted',
     'dividers-printed': 'SOV-MED-DIV-A4-5TAB-PRINT Medical divider A4 5-tab, printed generic (Observations, Medications, Fluids, Care Plans, Other)',
     'dividers-custom': 'SOV-MED-DIV-5TAB-CUSTOM Custom tab divider, 5 tabs, your labels and colours',
-    'acrylic-chest-support': 'SOV-ACRYLIC-CHEST-160 Acrylic chest support',
+    'acrylic-chest-support': 'SOV-ACRYLIC-CHEST-160 Acrylic chest support, 160 mm',
 }
 
 def _img(photo, alt):
