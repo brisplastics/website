@@ -308,6 +308,26 @@ var BPCF=(function(){
       if(list.length===1)col.selectedIndex=1; else if(list.indexOf(keep)>=0)col.value=keep;
     }
     item.addEventListener('change',upd); upd();
+    // Print fields follow the item: custom folders take front and spine wording, custom dividers take tab labels,
+    // everything else has no wording. Typing wording on a blank or standard folder switches the line to custom print.
+    var fr=row.querySelector('.ol-front'), sp=row.querySelector('.ol-spine'), note=document.getElementById('ol-switch');
+    function txt(){return item.value?item.options[item.selectedIndex].text:'';}
+    function set(el,on,ph){el.disabled=!on;el.placeholder=ph;if(!on)el.value='';}
+    function fields(){
+      var t=txt(), m=t.match(/^SOV-(PH?F)-(\d+)-(BLANK|STD|CUSTOM)/);
+      if(m&&m[3]==='CUSTOM'){set(fr,true,'e.g. Ward 4B, Bed 1');set(sp,true,'e.g. 4B Bed 1');}
+      else if(m){set(fr,true,'Custom print only');set(sp,true,'Custom print only');}
+      else if(/TAB-CUSTOM/.test(t)){set(fr,true,'Each tab: label and colour, e.g. Obs Blue, Meds Red');set(sp,false,'Not applicable');}
+      else{set(fr,false,t?'Not applicable':'Custom print only');set(sp,false,t?'Not applicable':'Custom print only');}
+    }
+    function toCustom(){
+      var m=txt().match(/^SOV-(PH?F)-(\d+)-(BLANK|STD)/); if(!m||!(fr.value.trim()||sp.value.trim()))return;
+      var want='SOV-'+m[1]+'-'+m[2]+'-CUSTOM';
+      for(var j=0;j<item.options.length;j++){if(item.options[j].text.indexOf(want+' ')===0){item.selectedIndex=j;break;}}
+      upd();fields();
+      if(note)note.textContent='Changed to custom print ('+want+') because you added wording. Standard print always reads WARD and BED.';
+    }
+    item.addEventListener('change',fields); fr.addEventListener('change',toCustom); sp.addEventListener('change',toCustom); fields();
   });
 })();
 
@@ -319,7 +339,7 @@ var BPCF=(function(){
     [].forEach.call(f.querySelectorAll('tr.order-line'),function(r){
       var it=r.querySelector('.ol-item'); if(!it.value)return; n++;
       var c=r.querySelector('.ol-colour').value, pf=r.querySelector('.ol-front').value.trim(), ps=r.querySelector('.ol-spine').value.trim(), q=r.querySelector('.ol-qty').value.trim();
-      items.push('',n+'. Qty '+(q||'not given'),'   '+[it.options[it.selectedIndex].text,c&&c!=='Not applicable'?c:'',pf?'front: '+pf:'',ps?'spine: '+ps:''].filter(Boolean).join(', '));
+      items.push('',n+'. Qty '+(q||'not given'),'   '+[it.options[it.selectedIndex].text,c&&c!=='Not applicable'?c:'',pf?(/TAB-CUSTOM/.test(it.options[it.selectedIndex].text)?'tabs: ':'front: ')+pf:'',ps?'spine: '+ps:''].filter(Boolean).join(', '));
     });
     var type=F.radio(f,'order_type'), needed=F.dmy(val('needed_by'));
     L.push(['HOSPITAL ORDER',type,F.plural(n,'line'),needed?'needed by '+needed:''].filter(Boolean).join(' · '));
