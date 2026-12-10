@@ -13,15 +13,32 @@ FOLDER_COLOURS = [  # (name, code, swatch)
 BLACK_NOTE = "Black is available on request."
 FOLDER_COLOURS_TEXT = "10 colours: Oxford Blue, Red, Yellow, Purple, Navy, Grey, Orange, Pink, Apple Green, Sky Blue. " + BLACK_NOTE
 
+# Hospital order form lines. Each option = one Xero item code (Xero item list checked by Bruce, 10/12/2026),
+# with the old Sov code ("was ...") from sovservices.net.au (read 25/10/2026) so purchasing systems can match reorders.
+# One Xero code can cover several variants (e.g. SOV-CH-BED A3 horizontal and A4 vertical): the variant is in the line text.
+def _pf(prefix, kind, sizes):
+    out = []
+    for mm, blank, std in sizes:
+        out += [f"SOV-{prefix}-{mm}-BLANK {kind} {mm} mm spine, unprinted (was {blank})",
+                f"SOV-{prefix}-{mm}-STD {kind} {mm} mm spine, standard print WARD and BED (was {std})",
+                f"SOV-{prefix}-{mm}-CUSTOM {kind} {mm} mm spine, custom print front and spine"]
+    return out
+DIV_CUSTOM_CODE = {1: "SOV-MED-DIV-1 TAB-CUSTOM"}  # Xero code has a space for 1 tab (10/12/2026); match Xero
 ORDER_CODES = [
-    ("Chart folders: unprinted", ["SS-PCU-13 (30 mm spine)", "SS-PCU-14 (40 mm spine)", "SS-PCU-15 (55 mm spine)", "SS-PCU-16 (68 mm spine)"]),
-    ("Chart folders: generic print (blank Ward and Bed fields to write in)", ["SS-PCU-03 (30 mm spine)", "SS-PCU-04 (40 mm spine)", "SS-PCU-05 (55 mm spine)", "SS-PCU-06 (68 mm spine)"]),
-    ("Hanging chart folders: unprinted", ["SS-PCU-13 H (30 mm spine)", "SS-PCU-14 H (40 mm spine)"]),
-    ("Hanging chart folders: generic print (blank Ward and Bed fields to write in)", ["SS-PCU-03 H (30 mm spine)", "SS-PCU-04 H (40 mm spine)"]),
-    ("Custom printed folders (your ward name and bed numbers printed)", ["Custom printed chart folder (30 mm spine)", "Custom printed chart folder (40 mm spine)", "Custom printed chart folder (55 mm spine)", "Custom printed chart folder (68 mm spine)", "Custom printed hanging folder (30 mm spine)", "Custom printed hanging folder (40 mm spine)"]),
-    ("Chart holders and clipboards", ["SS-PCU-033 A3 chart holder, horizontal", "SS-PCU-034 A4 chart holder, vertical", "SS-PCU-038 A4 wall-mounted holder, horizontal", "SS-PCU-039 A4 wall-mounted holder, vertical", "SS-CCB-010 A4 patient clipboard, vertical", "SS-CCB-011 A4 patient clipboard, horizontal", "SS-CCB-012 A4 patient clipboard, horizontal with D-rings", "SS-CCB-015 A3 patient clipboard, horizontal"]),
-    ("Ward accessories", ["SOV-ACRYLIC-CHEST-160 acrylic chest support"]),
-    ("Dividers", ["SOV-MED-DIV-A4-5TAB-PLAIN 5-tab divider, blank", "SOV-MED-DIV-A4-5TAB-PRINT 5-tab divider, generic printed (Obs, Meds, Fluids, Care Plans, Other)", "SOV-MED-DIV-[1-6]TAB-CUSTOM Custom tab dividers (1 to 10 tabs)"]),
+    ("Patient chart folders", _pf("PF", "Patient folder", [("30", "SS-PCU-13", "SS-PCU-03"), ("40", "SS-PCU-14", "SS-PCU-04"), ("55", "SS-PCU-15", "SS-PCU-05"), ("68", "SS-PCU-16", "SS-PCU-06")])),
+    ("Patient hanging folders", _pf("PHF", "Hanging folder", [("30", "SS-PCU-13 H", "SS-PCU-03 H"), ("40", "SS-PCU-14 H", "SS-PCU-04 H")])),
+    ("Dividers", ["SOV-MED-DIV-A4-5TAB-PLAIN Medical divider A4 5-tab, unprinted",
+                  "SOV-MED-DIV-A4-5TAB-PRINT Medical divider A4 5-tab, printed generic (Observations, Medications, Fluids, Care Plans, Other)"]
+                 + [f"{DIV_CUSTOM_CODE.get(n, f'SOV-MED-DIV-{n}TAB-CUSTOM')} Custom tab divider, {n} tab{'s' if n > 1 else ''}, your labels and colours" for n in range(1, 7)]),
+    ("Chart holders and clipboards", ["SOV-CH-BED Chart holder, bed rollover / hanging, A3 horizontal (was SS-PCU-033)",
+                                      "SOV-CH-BED Chart holder, bed rollover / hanging, A4 vertical (was SS-PCU-034)",
+                                      "SOV-CH-WALL Chart holder, wall mounted, A4 horizontal (was SS-PCU-038)",
+                                      "SOV-CH-WALL Chart holder, wall mounted, A4 vertical (was SS-PCU-039)",
+                                      "SOV-CLIP-A4 Clipboard A4, vertical (was SS-CCB-010)",
+                                      "SOV-CLIP-A4 Clipboard A4, horizontal (was SS-CCB-011)",
+                                      "SOV-CLIP-A4 Clipboard A4, horizontal with D-rings (was SS-CCB-012)",
+                                      "SOV-CLIP-A3-HORZ Clipboard A3 horizontal (was SS-CCB-015)"]),
+    ("Other", ["SOV-ACRYLIC-CHEST-160 Acrylic chest support"]),
 ]
 
 import json as _json, os as _os
@@ -51,18 +68,25 @@ SOV_PRODUCTS = [
     P("folder-hanging-printed", P_FOLD, "Hanging folder, generic or custom print", "SS-PCU-03 H / 04 H, custom HC", ASK, "10 colours. " + BLACK_NOTE, "Generic print (blank Ward and Bed fields) or custom print with your ward name and bed numbers, on the front and spine, landscape on the front. 30 and 40 mm spines.", "hanging-chart-folder-printed", "Blue hanging chart folder printed with bed number 34A"),
     P("dividers-blank", P_DIV, "5-tab dividers, blank", "SOV-MED-DIV-A4-5TAB-PLAIN", "From $12 ex GST per set", "", "Five blank tabs. No minimum order. Suits A4 2-ring binders.", "dividers-5-tab-blank", "Set of blank coloured 5-tab dividers"),
     P("dividers-printed", P_DIV, "5-tab dividers, generic printed", "SOV-MED-DIV-A4-5TAB-PRINT", "From $13.90 ex GST per set", "", "Tabs printed Observations, Medications, Fluids, Care Plans, Other. No minimum order. Suits A4 2-ring binders.", "dividers-5-tab-printed", "Set of 5-tab dividers printed Observations, Medications, Fluids, Care Plans and Other"),
-    P("dividers-custom", P_DIV, "Custom tab dividers, 1 to 10 tabs", "SOV-MED-DIV-1TAB-CUSTOM to 6TAB", "From $13.90 ex GST per set", "", "1 tab $13.90, 3 tabs $23.25, 5 tabs $32.45, 6 tabs $36.90 per set. Your wording on 1 to 10 tabs. Divider sheets in any colour from our colour range, not only the standard white, red, orange, green and yellow. 50 sets minimum. Suits A4 2-ring binders.", "dividers-5-tab-printed", "Printed coloured tab dividers"),
+    P("dividers-custom", P_DIV, "Custom tab dividers, 1 to 6 tabs", "SOV-MED-DIV-1TAB-CUSTOM to 6TAB", "From $13.90 ex GST per set", "", "1 tab $13.90, 3 tabs $23.25, 5 tabs $32.45, 6 tabs $36.90 per set. Your wording on 1 to 6 tabs. Divider sheets in any colour from our colour range, not only the standard white, red, orange, green and yellow. 50 sets minimum. Suits A4 2-ring binders.", "dividers-5-tab-printed", "Printed coloured tab dividers"),
 ]
 
 # Product tile id -> the order-form line it preselects (/hospital/order?item=<id>). Colour-chart card has no line.
 ORDER_OPT = {
-    "a3-chart-holder": "SS-PCU-033 A3 chart holder, horizontal", "a4-chart-holder": "SS-PCU-034 A4 chart holder, vertical",
-    "a4-wall-holder": "SS-PCU-038 A4 wall-mounted holder, horizontal", "a4-clipboard": "SS-CCB-010 A4 patient clipboard, vertical",
-    "a3-clipboard": "SS-CCB-015 A3 patient clipboard, horizontal", "folder-unprinted": "SS-PCU-13 (30 mm spine)",
-    "folder-ward-bed": "SS-PCU-03 (30 mm spine)", "folder-custom": "Custom printed chart folder (30 mm spine)", "folder-hanging": "SS-PCU-13 H (30 mm spine)",
-    "folder-hanging-printed": "SS-PCU-03 H (30 mm spine)", "dividers-blank": "SOV-MED-DIV-A4-5TAB-PLAIN 5-tab divider, blank",
-    "dividers-printed": "SOV-MED-DIV-A4-5TAB-PRINT 5-tab divider, generic printed (Obs, Meds, Fluids, Care Plans, Other)", "dividers-custom": "SOV-MED-DIV-[1-6]TAB-CUSTOM Custom tab dividers (1 to 10 tabs)",
-    "acrylic-chest-support": "SOV-ACRYLIC-CHEST-160 acrylic chest support",
+    'a3-chart-holder': 'SOV-CH-BED Chart holder, bed rollover / hanging, A3 horizontal (was SS-PCU-033)',
+    'a4-chart-holder': 'SOV-CH-BED Chart holder, bed rollover / hanging, A4 vertical (was SS-PCU-034)',
+    'a4-wall-holder': 'SOV-CH-WALL Chart holder, wall mounted, A4 horizontal (was SS-PCU-038)',
+    'a4-clipboard': 'SOV-CLIP-A4 Clipboard A4, vertical (was SS-CCB-010)',
+    'a3-clipboard': 'SOV-CLIP-A3-HORZ Clipboard A3 horizontal (was SS-CCB-015)',
+    'folder-unprinted': 'SOV-PF-30-BLANK Patient folder 30 mm spine, unprinted (was SS-PCU-13)',
+    'folder-ward-bed': 'SOV-PF-30-STD Patient folder 30 mm spine, standard print WARD and BED (was SS-PCU-03)',
+    'folder-custom': 'SOV-PF-30-CUSTOM Patient folder 30 mm spine, custom print front and spine',
+    'folder-hanging': 'SOV-PHF-30-BLANK Hanging folder 30 mm spine, unprinted (was SS-PCU-13 H)',
+    'folder-hanging-printed': 'SOV-PHF-30-STD Hanging folder 30 mm spine, standard print WARD and BED (was SS-PCU-03 H)',
+    'dividers-blank': 'SOV-MED-DIV-A4-5TAB-PLAIN Medical divider A4 5-tab, unprinted',
+    'dividers-printed': 'SOV-MED-DIV-A4-5TAB-PRINT Medical divider A4 5-tab, printed generic (Observations, Medications, Fluids, Care Plans, Other)',
+    'dividers-custom': 'SOV-MED-DIV-5TAB-CUSTOM Custom tab divider, 5 tabs, your labels and colours',
+    'acrylic-chest-support': 'SOV-ACRYLIC-CHEST-160 Acrylic chest support',
 }
 
 def _img(photo, alt):
@@ -285,10 +309,10 @@ def build():
     cr = C_HUB + [(p, "Chart dividers")]
     faqs = [
         ("Is there a minimum order?", "There is no minimum for the blank and standard (generic) printed 5-tab dividers. Custom tab dividers have a minimum of 50 sets."),
-        ("What if we need more than seven tabs?", "With eight or more tabs we suggest a set of five in front with the rest behind, so every tab stays readable in the binder."),
+        ("What if we need more than six tabs?", "Custom dividers come with 1 to 6 tabs. For more sections, use two sets, for example six tabs in front and the rest in a second set behind, so every tab stays readable in the binder."),
         ("Will they fit our binders?", "The dividers are made for A4 2-ring (2D) binders, which most patient chart systems use. If yours differ, send us a sample or the ring spacing."),
     ]
-    main = hero(cr, "Tabbed chart dividers for patient records", "5-tab dividers for A4 2-ring binders, blank or printed with the standard chart sections. Custom tabs from 1 to 10 for your own chart structure.",
+    main = hero(cr, "Tabbed chart dividers for patient records", "5-tab dividers for A4 2-ring binders, blank or printed with the standard chart sections. Custom tabs from 1 to 6 for your own chart structure.",
                 kicker="Sov Services · Australian made", buttons=[("/hospital/order", "Order dividers")])
     main += sov_product_tiles(p)
     main += f'''<section class="block alt"><div class="wrap">
@@ -298,12 +322,12 @@ def build():
 <tbody>
 <tr><td><code>SOV-MED-DIV-A4-5TAB-PLAIN</code></td><th scope="row">5-tab divider, blank</th><td>Five blank tabs</td><td>None</td></tr>
 <tr><td><code>SOV-MED-DIV-A4-5TAB-PRINT</code></td><th scope="row">5-tab divider, generic printed</th><td>Observations, Medications, Fluids, Care Plans, Other</td><td>None</td></tr>
-<tr><td><code>SOV-MED-DIV-1TAB-CUSTOM</code> to <code>6TAB-CUSTOM</code></td><th scope="row">Custom tab divider</th><td>1 to 10 tabs, your wording, sheets in any colour from our range</td><td>50 sets</td></tr>
+<tr><td><code>SOV-MED-DIV-1TAB-CUSTOM</code> to <code>6TAB-CUSTOM</code></td><th scope="row">Custom tab divider</th><td>1 to 6 tabs, your wording, sheets in any colour from our range</td><td>50 sets</td></tr>
 </tbody></table></div>
 <div class="table-wrap" style="margin-top:1.2rem"><table class="spec">
 <caption>Custom printed tab dividers: price per set, ex GST</caption>
-<thead><tr><th>Tabs</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7 to 10</th></tr></thead>
-<tbody><tr><th scope="row">Per set</th><td>$13.90</td><td>$20.80</td><td>$23.25</td><td>$27.05</td><td>$32.45</td><td>$36.90</td><td>On request</td></tr></tbody></table></div>
+<thead><tr><th>Tabs</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+<tbody><tr><th scope="row">Per set</th><td>$13.90</td><td>$20.80</td><td>$23.25</td><td>$27.05</td><td>$32.45</td><td>$36.90</td></tr></tbody></table></div>
 <p class="form-note" style="margin-top:.8rem">Suits hospitals, medical centres and health administration. Fits A4 2-ring (2D) binders.</p>
 </div></section>
 {gallery([("printed-tab-dividers.jpg","5-tab dividers with printed coloured tabs","Printed 5-tab dividers"),("hospital-dividers-5-tab.jpg","Coloured 5-tab chart dividers for A4 2-ring binders","Coloured tabs for quick section finding"),("polypropylene-tab-dividers.jpg","White polypropylene tab divider with punched holes","Polypropylene dividers, punched for 2-ring binders")])}
@@ -314,7 +338,7 @@ def build():
 </div></section>
 {order_cta()}'''
     pages[p] = page(p, "Patient Chart Dividers, 5-Tab & Custom | Sov Services",
-                    "A4 2-ring patient chart dividers: 5-tab blank, 5-tab generic printed (Observations, Medications, Fluids, Care Plans, Other) and custom 1 to 10 tabs. Order online.",
+                    "A4 2-ring patient chart dividers: 5-tab blank, 5-tab generic printed (Observations, Medications, Fluids, Care Plans, Other) and custom 1 to 6 tabs. Order online.",
                     main, cr, [faq_schema(faqs)])
 
     # ---------- ORDER FORM ----------
@@ -330,8 +354,8 @@ def build():
         lines += f'''<tr class="order-line"{hid}>
 <td data-label="Item"><select class="ol-item" aria-label="Item {i}"{req}>{opts}</select></td>
 <td data-label="Colour"><select class="ol-colour" aria-label="Colour {i}">{colours}</select></td>
-<td data-label="Front cover print"><input class="ol-front" aria-label="Front cover print {i}" placeholder="e.g. Ward 4B, beds 1 to 24"></td>
-<td data-label="Spine print"><input class="ol-spine" aria-label="Spine print {i}" placeholder="e.g. 4B 1 to 24"></td>
+<td data-label="Front cover print"><input class="ol-front" aria-label="Front cover print {i}" placeholder="Custom print only"></td>
+<td data-label="Spine print"><input class="ol-spine" aria-label="Spine print {i}" placeholder="Custom print only"></td>
 <td data-label="Quantity"><input class="ol-qty" aria-label="Quantity {i}" inputmode="numeric" pattern="[0-9]*[1-9][0-9]*" title="Enter a whole number" placeholder="Qty"{req}></td>
 </tr>'''
     main = hero(cr, "Hospital order and reorder form", f"Order Sov Services products for your ward. We confirm price, print and delivery by return email before anything is made. Prefer email or phone? Send your purchase order to <a href=\"mailto:{SOV_EMAIL}\">{SOV_EMAIL}</a> or call <a href=\"tel:+61733963744\">(07) 3396 3744</a>.",
@@ -364,11 +388,12 @@ def build():
 <fieldset>
 <legend>Items</legend>
 <table class="items">
-<thead><tr><th style="width:34%">Item</th><th style="width:15%">Colour</th><th>Front cover print</th><th>Spine print</th><th style="width:9%">Qty</th></tr></thead>
+<thead><tr><th style="width:34%">Item</th><th style="width:15%">Colour</th><th>Front cover print, or tab labels</th><th>Spine print</th><th style="width:9%">Qty</th></tr></thead>
 <tbody>{lines}</tbody>
 </table>
 <button type="button" class="btn ghost" id="add-line">Add another item</button>
-<p class="form-note"><strong>Generic print</strong> has blank Ward and Bed fields for staff to write in. To have your ward name and bed numbers printed, choose a <strong>custom printed</strong> folder and fill in the front cover and spine print. Need the spine print to read the other way? Say so in the notes.</p>
+<p class="form-note"><strong>Standard print</strong> reads WARD and BED with blank fields for staff to write in. To have your ward name and bed numbers printed, choose <strong>custom print</strong> and fill in the front cover and spine. For <strong>custom tab dividers</strong>, list each tab's label and colour. Old Sov codes are shown as "was SS-…" to help match your last order. Need the spine print to read the other way? Say so in the notes.</p>
+<p class="form-note" id="ol-switch" role="status"></p>
 <p class="form-note">Need more than eight lines? Attach your order sheet below or add it to the notes.</p>
 <script type="application/json" id="order-map">{_json.dumps(ORDER_OPT)}</script>
 </fieldset>
