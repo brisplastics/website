@@ -65,7 +65,7 @@ feature = ('<section class="block"><div class="wrap">\n<div class="section-head"
     + _route("/products", "/assets/img/products/noren-tags-sizes.jpg", "Clear PVC noren tags in three sizes", "Standard products",
              "Ready-made lines in standard sizes: noren tags, chart folders, tally book refills, TAB wallets and X-ray sleeves.", "See standard products")
     + _route("/hospital/", "/assets/img/products/sov/chart-folders-colour-range-t.jpg", "Patient chart folders in ten colours", "Hospital range",
-             "Sov Services patient chart folders, chart holders, clipboards and dividers, with the same item codes.", "Order or reorder")
+             "Sov Services patient chart folders, chart holders, clipboards and dividers. Old SS item codes still accepted.", "Order or reorder")
     + _route("/uv-printing/", "/assets/img/products/printed-polypropylene-sign.jpg", "Printed polypropylene venue sign", "Signs and printing",
              "Acrylic reception signs, ACM business and site signs, custom safety signs and foam PVC signs, printed direct in Tingalpa. Guide prices online, trade printing welcome.", "Signs and guide prices")
     + '</ul>\n</div></section>\n')

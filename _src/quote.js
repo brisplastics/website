@@ -285,7 +285,7 @@ var BPCF=(function(){
 // Hospital order form: colour choices follow the item chosen on each line
 (function(){
   var ord=document.querySelector('form[name=hospital-order]'); if(!ord)return;
-  var FOLDER=['Oxford Blue 01','Red 02','Yellow 03','Purple 04','Navy 06','Grey 07','Orange 09','Pink 10','Apple Green 11','Sky Blue 13','Black (on request)'];
+  var FOLDER=['Light Grey 2 (was Sov Grey 07)','Navy Blue 4 (was Sov Navy 06)','Pink 5 (was Sov Pink 10)','Yellow 6 (was Sov Yellow 03)','Orange 7 (was Sov Orange 09)','Purple 8 (was Sov Purple 04)','Red 9 (was Sov Red 02)','Apple Green 10 (was Sov Apple Green 11)','Aqua Blue 13 (was Sov Sky Blue 13)','Oxford Blue 14 (was Sov Oxford Blue 01)','Black 16 (on request)'];
   function allowed(t){
     t=t.toLowerCase();
     if(!t)return null;
