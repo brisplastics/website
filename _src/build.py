@@ -296,6 +296,8 @@ open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
 nt=open(os.path.join(V6, "netlify.toml")).read()
 nt+="\n# Glove box holders discontinued 26/10/2026 (Elbe)\n[[redirects]]\n  from = \"/hospital/glove-box-holders\"\n  to = \"/hospital/\"\n  status = 301\n"
 nt+="\n# Keep the page generator source private\n[[redirects]]\n  from = \"/_src/*\"\n  to = \"/404\"\n  status = 404\n  force = true\n"
+for _doc in ("/CLAUDE.md", "/README.md"):  # internal notes, not for the public
+    nt+=f"\n[[redirects]]\n  from = \"{_doc}\"\n  to = \"/404\"\n  status = 404\n  force = true\n"
 open(os.path.join(OUT, "netlify.toml"),"w").write(nt)
 # ---- Redirects (rebrand 31/10/2026) ----
 # 1. Old plasticsunique.com.au WordPress paths -> new pages. Path rules, not forced: a real page at the same path always wins,
@@ -337,7 +339,7 @@ if os.environ.get("BPC_REDIRECT") == "1":  # switch on only once plasticsunique.
     nt = nt[:i] + cut.lstrip("\n") + "\n" + nt[i:]
 open(os.path.join(OUT, "netlify.toml"), "w").write(nt)
 open(os.path.join(OUT, ".gitignore"), "w").write("desktop.ini\n__pycache__/\n")
-for extra in ("README.md",):
+for extra in ("README.md", "CLAUDE.md"):
     shutil.copy(os.path.join(HERE, extra), OUT)
-shutil.copytree(HERE, os.path.join(OUT, "_src"), ignore=shutil.ignore_patterns("__pycache__", "README.md", "sovservices-redirects-PENDING.toml"))
+shutil.copytree(HERE, os.path.join(OUT, "_src"), ignore=shutil.ignore_patterns("__pycache__", "README.md", "CLAUDE.md", "sovservices-redirects-PENDING.toml"))
 print(len(pages), "pages")

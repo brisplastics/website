@@ -59,6 +59,18 @@
   status = 404
   force = true
 
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
 # ===== Old Plastics Unique website paths (301 to the new pages) =====
 [[redirects]]
   from = "/product-range"
